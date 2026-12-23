@@ -6,7 +6,7 @@
   "type": "module",
   "repository": "google/sso-offloading",
   "publishConfig": {
-    "registry": "https://us-npm.pkg.dev/oss-exit-gate-prod/sso-offloading--npm/"
+    "access": "public"
   },
   "files": [
     "dist",
