@@ -84,7 +84,7 @@ jobs:
         
       # --- IWA and Chrome App Steps ---
       - name: Get all tags (for IWA manifest)
-        uses: octokit/request-action@02f5e7c637a73a3b12ed81015fa7fb5f11cc5d7d # v2.x
+        uses: octokit/request-action@dad4362715b7fb2ddedf9772c8670824af564f0d # v2.4.0
         id: get_all_tags
         with:
           route: GET /repos/${{ github.repository }}/git/matching-refs/tags
