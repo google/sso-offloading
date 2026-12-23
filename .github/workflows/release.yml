@@ -43,15 +43,15 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup PNPM
-        uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@a3252b78c470c02df07e9d59298aecedc3ccdd6d # v3
         with:
           version: 8
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: 'pnpm'
@@ -84,7 +84,7 @@ jobs:
         
       # --- IWA and Chrome App Steps ---
       - name: Get all tags (for IWA manifest)
-        uses: octokit/request-action@v2.x
+        uses: octokit/request-action@02f5e7c637a73a3b12ed81015fa7fb5f11cc5d7d # v2.x
         id: get_all_tags
         with:
           route: GET /repos/${{ github.repository }}/git/matching-refs/tags
@@ -110,7 +110,7 @@ jobs:
         
       # --- Package All Components ---
       - name: Install Google Chrome
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@c785b87e244131f27c9f19c1a33e2ead956ab7ce # v1
 
       - name: Package SSO Offloading Extension
         id: package_sso_extension
@@ -160,7 +160,7 @@ jobs:
           STEPS_GENERATE_APP_MANIFEST_OUTPUTS_XML_CONTENT: ${{ steps.generate_app_manifest.outputs.xml-content }}
 
       - name: Create GitHub Release
-        uses: ncipollo/release-action@v1
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
         with:
           tag: ${{ github.ref_name }}
           name: Release ${{ github.ref_name }}
