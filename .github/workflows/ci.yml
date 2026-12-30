@@ -49,12 +49,14 @@ jobs:
         run: pnpm run test
 
       - name: Build IWA example
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         run: pnpm run build:iwa
         env:
           KEY: ${{ secrets.IWA_KEY }}
           KEY_PASSPHRASE: ${{ secrets.IWA_KEY_PASSPHRASE }}
 
       - name: Upload IWA Build Artifact
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@v4
         with:
           name: simple-iwa-example
@@ -68,6 +70,7 @@ jobs:
         uses: browser-actions/setup-chrome@v1
 
       - name: Package Chrome App
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         id: package_chrome_app
         uses: ./.github/actions/pack-crx
         with:
@@ -76,6 +79,7 @@ jobs:
           name: chrome-app
 
       - name: Upload Chrome App .crx Artifact
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@v4
         with:
           name: chrome-app-build
@@ -84,6 +88,7 @@ jobs:
           overwrite: true
 
       - name: Package SSO Offloading Extension
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         id: package_sso_extension
         uses: ./.github/actions/pack-crx
         with:
@@ -92,6 +97,7 @@ jobs:
           name: sso-offloading-extension
 
       - name: Upload SSO Offloading Extension .crx Artifact
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@v4
         with:
           name: sso-offloading-extension
