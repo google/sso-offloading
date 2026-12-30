@@ -6,7 +6,7 @@
   "type": "module",
   "repository": "google/sso-offloading",
   "publishConfig": {
-    "registry": "https://wombat-dressing-room.appspot.com"
+    "access": "public"
   },
   "files": [
     "dist",
